@@ -19,15 +19,16 @@ struct MainView: View {
             .padding(.horizontal)
 
           HStack {
-            Button(action: { Task { await vm.fetchFactForInput() } }) {
-              Text("Get fact")
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.blue)
-                .foregroundColor(.white)
-                .cornerRadius(8)
+            GeometryReader { geometry in
+              Button(action: { Task { await vm.fetchFactForInput() } }) {
+                Text("Get fact")
+                  .frame(maxWidth: .infinity, maxHeight: geometry.size.height)
+                  .padding()
+                  .background(Color.blue)
+                  .foregroundColor(.white)
+                  .cornerRadius(8)
+              }
             }
-
             Button(action: { Task { await vm.fetchRandomFact() } }) {
               Text("Get fact about random number")
                 .frame(maxWidth: .infinity)
@@ -36,7 +37,9 @@ struct MainView: View {
                 .foregroundColor(.white)
                 .cornerRadius(8)
             }
+
           }
+          .fixedSize(horizontal: false, vertical: true)
           .padding(.horizontal)
         }
         .padding(.top)
